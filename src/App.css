@@ -1,0 +1,293 @@
+/* =========================================================
+   SoftLand - saari styling
+   Upar colors ke "variables" hain. Inko badlo to poori site badal jayegi.
+   ========================================================= */
+:root {
+  --navy: #142e6c;      /* navbar, hero, footer ka dark blue */
+  --heading: #1f3159;   /* headings ka rang */
+  --accent: #5a9bd5;    /* buttons aur icons ka halka blue */
+  --text: #444;
+  --soft-bg: #f2f5fa;   /* halka grey background */
+}
+
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }               /* zoom animation se side scroll na aaye */           /* #link par smooth scroll */
+section { scroll-margin-top: 70px; }        /* fixed navbar section ko na dhake */
+
+body {
+  font-family: 'Roboto', sans-serif;
+  color: var(--text);
+  font-size: 15px;
+}
+/* navbar ka font Poppins hai (asal site ki tarah) */
+.site-header .nav-link, .site-header .dropdown-toggle, .site-header .dropdown-item { font-family: 'Poppins', sans-serif; }
+
+h1, h2, h3, h4, h5, .logo {
+  font-family: 'Raleway', sans-serif;
+  color: var(--heading);
+  font-weight: 700;
+}
+a { text-decoration: none; }
+
+/* ---------- Navbar ---------- */
+.site-header {
+  background: var(--navy);
+  padding: 14px 0;
+}
+.site-header .logo { color: #fff !important; font-size: 28px; font-weight: 700; }
+.site-header .nav-link,
+.site-header .dropdown-toggle {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 15px;
+  padding: 8px 14px !important;
+}
+.site-header .nav-link:hover { color: #fff !important; }
+.site-header .dropdown-menu { border: none; box-shadow: 0 0 30px rgba(0,0,0,0.1); font-size: 14px; }
+.site-header .dropdown-item:hover { color: var(--accent); background: transparent; }
+
+/* Deep dropdown (aapka banaya hua CSS) */
+.dropdown-submenu { position: relative; }
+.dropdown-submenu .dropdown-submenu-items {
+  display: none !important;
+  position: absolute;
+  right: 100%;          /* right side par jagah kam hai, is liye left mein khulta hai */
+  top: 0;
+  min-width: 180px;
+  background-color: #fff;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  border-radius: 0.375rem;
+  padding: 0.25rem 0;
+  z-index: 1000;
+}
+.dropdown-submenu:hover > .dropdown-submenu-items { display: block !important; }
+@media (max-width: 991px) {
+  /* mobile par side menu ki jagah neeche dikhao */
+  .dropdown-submenu .dropdown-submenu-items { position: static; box-shadow: none; padding-left: 15px; }
+}
+
+/* ---------- Buttons ---------- */
+.btn-main {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 50px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+.btn-main:hover { background: var(--navy); color: #fff; }
+
+/* ---------- Common section ---------- */
+.section { padding: 80px 0; }
+.bg-light-soft { background: var(--soft-bg); }
+.section-title { margin-bottom: 50px; }
+.section-title h2 { font-size: 30px; margin-bottom: 10px; }
+.section-title p { color: #555; margin: 0; }
+
+/* halke blue gol icon (About cards mein) */
+.icon-soft {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #eef4fb; color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; margin-bottom: 20px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  /* asal site wali background image + upar dark blue rang */
+  background: linear-gradient(rgba(20, 46, 108, 0.85), rgba(20, 46, 108, 0.85)),
+              url('./assets/hero-bg.jpg') center / cover;
+  padding: 150px 0 80px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+.hero h1 { color: #fff; font-size: 42px; font-weight: 700; }
+.hero p { color: rgba(255,255,255,0.8); font-size: 18px; margin-bottom: 30px; }
+.btn-store {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+.btn-store:hover { background: #fff; color: var(--navy); }
+
+/* hero ke 2 phones - ek peeche, ek aage */
+.hero-phones { position: relative; height: 480px; max-width: 340px; margin: auto; }
+.hero-phones img { position: absolute; width: 200px; }
+.hero-phones .phone-1 { left: 0; top: 0; }
+.hero-phones .phone-2 { right: 0; top: 40px; filter: drop-shadow(0 20px 30px rgba(0,0,0,0.3)); }
+@media (max-width: 576px) {
+  .hero-phones { height: 380px; max-width: 270px; }
+  .hero-phones img { width: 160px; }
+}
+
+/* ---------- About ---------- */
+.badge-soft {
+  display: inline-block; background: #eef4fb; color: var(--accent);
+  font-size: 13px; padding: 5px 14px; border-radius: 4px; margin-bottom: 14px;
+}
+.about-title { font-size: 30px; margin-bottom: 15px; }
+.about-card {
+  background: #fff;
+  padding: 30px;
+  margin-bottom: 24px;
+  box-shadow: 0 5px 30px rgba(0,0,0,0.07);
+  border-radius: 4px;
+  transition: 0.3s;
+}
+.about-card:hover { transform: translateY(-6px); }
+.about-card h4 { font-size: 20px; }
+.about-card p { font-size: 14px; margin: 0; }
+@media (min-width: 768px) { .about-col-2 { margin-top: -50px; } }
+
+/* ---------- Services ---------- */
+.service-card {
+  background: #fff; height: 100%;
+  padding: 0 30px 30px; text-align: center; border: none;
+  box-shadow: 0 5px 30px rgba(0,0,0,0.07);
+  border-radius: 4px;
+}
+.service-icon {
+  width: 46px; height: 46px; margin: -23px auto 15px; position: relative;
+  background: #fff; border-radius: 50%;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent); font-size: 20px;
+}
+.service-card h4 { font-size: 20px; }
+.service-card p { font-size: 14px; margin: 0; }
+
+/* ---------- Steps ---------- */
+.steps-img { max-width: 100%; width: 520px; }
+.step-box { background: var(--soft-bg); padding: 30px; height: 100%; }
+.step-box span { font-size: 24px; font-weight: 700; color: var(--accent); }
+.step-box h4 { font-size: 20px; margin: 10px 0; }
+.step-box p { font-size: 14px; margin: 0; }
+
+/* ---------- Features ---------- */
+.features-item + .features-item { margin-top: 60px; }
+.feature-title { font-size: 24px; }
+.check-list { list-style: none; padding: 0; }
+.check-list li { margin-bottom: 10px; }
+.check-list i { color: var(--accent); font-size: 18px; margin-right: 4px; }
+
+/* ---------- Gallery ---------- */
+.gallery-window { overflow: hidden; padding: 20px 0; }
+.gallery-track { display: flex; align-items: center; transition: transform 0.6s; }
+.gallery-track img {
+  flex-shrink: 0; cursor: pointer; transition: 0.4s;
+  border: 4px solid transparent; border-radius: 20px;
+}
+.gallery-track img.active { border-color: var(--accent); transform: scale(1.08); }
+
+.dots { display: flex; justify-content: center; gap: 6px; margin-top: 25px; }
+.dots button {
+  width: 10px; height: 10px; border-radius: 50%; padding: 0;
+  border: 1px solid var(--accent); background: #fff;
+}
+.dots button.active { background: var(--accent); }
+
+/* ---------- Testimonials ---------- */
+.review { max-width: 760px; margin: auto; text-align: center; padding-bottom: 50px; }
+.avatar {
+  width: 90px; height: 90px; margin: 0 auto 12px; border-radius: 50%;
+  border: 6px solid #fff; object-fit: cover;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+.review h4 { font-size: 18px; margin: 0; }
+.review .role { color: #999; font-size: 14px; }
+.stars { color: #ffc107; margin: 8px 0; }
+.review p { font-style: italic; margin-top: 10px; }
+.quote-left, .quote-right { color: #b7cde8; font-size: 24px; }
+.quote-left { display: inline-block; transform: scale(-1, -1); margin-right: 4px; }
+.quote-right { margin-left: 4px; }
+.carousel-indicators [data-bs-target] { background-color: var(--accent); }
+
+/* ---------- Pricing ---------- */
+.price-card {
+  background: #fff; text-align: center;
+  padding: 40px 30px;
+  box-shadow: 0 3px 20px rgba(0,0,0,0.08);
+}
+.price-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 20px; }
+.price-icon {
+  width: 56px; height: 56px; margin: 0 auto 15px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-size: 24px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 8px #eef4fb;
+}
+.price { font-size: 36px; color: var(--accent); font-weight: 600; }
+.price sup { font-size: 20px; top: -0.8em; }
+.price span { font-size: 15px; color: #bbb; font-weight: 400; }
+.price-card ul { list-style: none; padding: 0; text-align: left; margin: 25px 0; font-size: 14px; }
+.price-card li { padding: 8px 0; }
+.price-card li i { color: var(--accent); font-size: 18px; }
+.price-card li.na { color: #bbb; text-decoration: line-through; }
+.price-card li.na i { color: #bbb; }
+.btn-buy {
+  display: inline-block; padding: 8px 30px; border-radius: 50px;
+  border: 1px solid #ccc; color: var(--text); transition: 0.3s;
+}
+.btn-buy:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.price-card.featured {
+  border: 2px solid var(--accent);
+  padding: 60px 30px;
+  position: relative; z-index: 1;
+}
+
+/* ---------- FAQ ---------- */
+.faq-item {
+  position: relative; background: #fff; cursor: pointer;
+  padding: 20px 50px 20px 20px; margin-bottom: 15px;
+  border: 1px solid #e6eaf0; border-radius: 5px; transition: 0.3s;
+}
+.faq-item h3 { font-size: 16px; font-weight: 600; margin: 0; transition: 0.3s; }
+.faq-item p { margin: 12px 0 0; font-size: 14px; }
+.faq-item:hover h3, .faq-active h3 { color: var(--accent); }
+.faq-toggle { position: absolute; right: 20px; top: 20px; transition: 0.3s; }
+.faq-active .faq-toggle { transform: rotate(90deg); color: var(--accent); }
+
+/* ---------- Contact ---------- */
+.info-item { display: flex; gap: 15px; margin-bottom: 25px; }
+.info-item i {
+  width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%;
+  background: #eef4fb; color: var(--accent); font-size: 20px;
+  display: flex; align-items: center; justify-content: center;
+}
+.info-item h5 { font-size: 17px; margin: 0 0 4px; }
+.info-item p { font-size: 14px; margin: 0; }
+.contact-form .form-control { border-radius: 0; font-size: 14px; padding: 10px 15px; }
+.contact-form .form-control:focus { border-color: var(--accent); box-shadow: none; }
+
+/* ---------- Footer ---------- */
+.footer { background: var(--navy); color: rgba(255,255,255,0.8); padding: 50px 0 30px; font-size: 14px; }
+.footer h3 { color: #fff; font-size: 32px; }
+.social-links { margin: 20px 0 30px; }
+.social-links a {
+  display: inline-flex; width: 36px; height: 36px; margin: 0 4px;
+  border-radius: 50%; background: var(--accent); color: #fff;
+  align-items: center; justify-content: center; transition: 0.3s;
+}
+.social-links a:hover { background: #fff; color: var(--navy); }
+.footer .credits a { color: var(--accent); }
+
+/* ---------- Scroll-top button ---------- */
+.scroll-top {
+  position: fixed; right: 15px; bottom: 15px; z-index: 99;
+  width: 40px; height: 40px; border-radius: 4px;
+  background: var(--accent); color: #fff; font-size: 26px;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; transition: 0.3s;
+}
+.scroll-top.show { opacity: 1; visibility: visible; }
+.scroll-top:hover { color: #fff; background: var(--navy); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 30px; }
+  .section { padding: 60px 0; }
+}
